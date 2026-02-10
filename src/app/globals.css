@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 255, 65, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.5);
+}
+
+/* Text shadow utilities */
+@layer utilities {
+  .text-neon-glow {
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 20px rgba(0, 255, 65, 0.3);
+  }
+
+  .text-neon-glow-sm {
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.4);
+  }
+
+  .text-neon-glow-lg {
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.6), 0 0 30px rgba(0, 255, 65, 0.4);
+  }
+
+  .neon-border {
+    border-color: rgba(0, 255, 65, 0.5);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3), inset 0 0 5px rgba(0, 255, 65, 0.1);
+  }
+
+  .neon-border-focus {
+    border-color: rgba(0, 255, 65, 1);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6), inset 0 0 10px rgba(0, 255, 65, 0.2);
+  }
+}
+
+/* Smooth animations */
+@layer components {
+  .btn-neon {
+    @apply px-6 py-3 bg-neon-green text-neon-black font-semibold rounded border border-neon-green transition-all duration-300 active:scale-95;
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6), 0 0 30px rgba(0, 255, 65, 0.3);
+  }
+
+  .btn-neon-outline {
+    @apply px-6 py-3 border border-neon-green/50 text-neon-green rounded font-semibold transition-all duration-300 hover:border-neon-green active:scale-95;
+  }
+
+  .btn-neon-outline:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.4), inset 0 0 5px rgba(0, 255, 65, 0.1);
+  }
+
+  .input-neon {
+    @apply bg-neon-black-light border border-neon-green/30 rounded px-4 py-2 text-neon-green placeholder-neon-green/30 transition-all duration-300 focus:outline-none;
+  }
+
+  .input-neon:focus {
+    border-color: rgba(0, 255, 65, 0.8);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.4), inset 0 0 5px rgba(0, 255, 65, 0.1);
+  }
+
+  .card-neon {
+    @apply bg-gradient-to-br from-neon-black-light to-neon-black border border-neon-green/20 rounded-lg p-6 transition-all duration-300;
+  }
+
+  .card-neon:hover {
+    border-color: rgba(0, 255, 65, 0.5);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+  }
+}
